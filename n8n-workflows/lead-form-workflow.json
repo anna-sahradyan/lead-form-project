@@ -1,0 +1,96 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "a3ddaa05-ff50-446d-bc12-d2b71351fc6a",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9aed8869-19d2-4f84-8929-3ab008673e33",
+      "name": "Webhook",
+      "webhookId": "a3ddaa05-ff50-446d-bc12-d2b71351fc6a"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://test-company.espocloud.eu/api/v1/Lead",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "1f71da639265868dd36ef05d33fbd501"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "=firstName",
+              "value": "={{$json.body.firstName}}"
+            },
+            {
+              "name": "=lastName",
+              "value": "={{$json.body.lastName}}"
+            },
+            {
+              "name": "=emailAddress",
+              "value": "={{$json.body.emailAddress}}"
+            },
+            {
+              "name": "=phoneNumber",
+              "value": "={{$json.body.phoneWork}}"
+            },
+            {
+              "name": "=description",
+              "value": "={{$json.body.description}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "89c28427-9acb-4f68-871d-8fa0c1e54061",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "150dc15f-bc2e-4919-8e5a-234b02fee051",
+  "meta": {
+    "instanceId": "9edf567b2f52b22d23e579cafb5eb1bf8bd6ea02a4a6e930fe41501d7d968b70"
+  },
+  "id": "SfMwCegY2ey4ShjA",
+  "tags": []
+}
